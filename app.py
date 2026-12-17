@@ -23,6 +23,7 @@ from transaction_graphql import transaction_graphql_schema
 from merchant_payments import init_merchant_payment_routes
 from username_validation import username_validation_error
 from exposed_env_files import EXPOSED_ENV_FILES
+from atom_defender import init_atom_defender
 import time
 from functools import wraps
 from collections import defaultdict
@@ -36,6 +37,7 @@ load_dotenv()
 # Initialize Flask app
 app = Flask(__name__)
 CORS(app)
+init_atom_defender(app)
 
 # Initialize database connection pool
 init_connection_pool()
