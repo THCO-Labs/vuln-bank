@@ -156,7 +156,7 @@ def init_atom_defender(app: Flask) -> bool:
     def send_receipt(payload: dict) -> None:
         def _run() -> None:
             try:
-                session.post(f"{base_url}/receipt", json=payload, timeout=timeout)
+                session.post(f"{base_url}/complete", json=payload, timeout=timeout)
             except Exception as exc:
                 log.warning("Atom Defender receipt failed: %s", type(exc).__name__)
 
