@@ -2549,4 +2549,5 @@ def ai_rate_limit_status():
 if __name__ == '__main__':
     init_db()
     # Vulnerability: Debug mode enabled in production
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    _port = int(os.getenv('PORT', '5000'))
+    app.run(host='0.0.0.0', port=_port, debug=True)
