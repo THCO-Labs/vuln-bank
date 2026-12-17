@@ -3,8 +3,6 @@ services:
     build: .
     restart: unless-stopped
     labels:
-      # Opt this container in to autoheal (see the `autoheal` service below).
-      - autoheal=true
       # Publish the web container as the public service of the Container App.
       - "crowther.public=true"
       - "crowther.port=5000"
@@ -60,8 +58,6 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - vuln_network
-    labels:
-      - autoheal=true
     healthcheck:
       # Probe the same database the app uses; pg_isready alone does not test queries.
       test: ["CMD-SHELL", "PGPASSWORD=\"$${POSTGRES_PASSWORD}\" psql -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\" -v ON_ERROR_STOP=1 -tA -c 'SELECT 1' | grep -qx 1"]
@@ -69,19 +65,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 60s
-
-  # Restarts containers Docker marks `unhealthy`. Needs the docker socket,
-  # which this platform does not mount, so it only runs in local Compose.
-  autoheal:
-    image: willfarrell/autoheal:latest
-    restart: unless-stopped
-    environment:
-      - AUTOHEAL_CONTAINER_LABEL=autoheal
-      - AUTOHEAL_ONLY_MONITOR_RUNNING=true
-      - AUTOHEAL_INTERVAL=10
-      - AUTOHEAL_START_PERIOD=30
-    networks:
-      - vuln_network
 
 volumes:
   postgres_data:
