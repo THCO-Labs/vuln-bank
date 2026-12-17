@@ -27,9 +27,6 @@ services:
       - uploads:/app/static/uploads
     networks:
       - vuln_network
-    labels:
-      # Opt this container in to autoheal (see the `autoheal` service below).
-      - autoheal=true
 
   # Keeps intentional stored-XSS payloads usable for a short testing window,
   # then neutralizes the stored values without changing any vulnerable sink.
